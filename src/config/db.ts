@@ -1,4 +1,3 @@
-import { log } from "node:console";
 import { PrismaClient } from "../generated/prisma/client.js";
 import { PrismaPg } from "@prisma/adapter-pg";
 
