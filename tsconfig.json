@@ -3,13 +3,18 @@
     "target": "es2024",
     "module": "nodenext",
     "moduleResolution": "nodenext",
-
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "strict": true,
-
+    "resolveJsonModule": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
     "outDir": "./dist",
     "rootDir": "./src"
-  }
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
 }

@@ -44,3 +44,5 @@ Thumbs.db
 .turbo/
 .next/
 .vite/
+
+/src/generated/prisma
