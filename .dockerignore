@@ -1,0 +1,53 @@
+# Dependency directories
+node_modules
+jspm_packages
+pnpm-debug.log*
+
+# Build outputs
+dist
+build
+.next
+.out
+
+# IDE and System files
+.vscode
+.idea
+.DS_Store
+*.swp
+*.swo
+
+# Environment secrets and logs
+.env
+.env.local
+.env.production
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Git
+.git
+.gitignore
+
+# Docker specific
+Dockerfile
+Dockerfile.dev
+.dockerignore
+
+# Caches
+.cache
+.parcel-cache
+.turbo
+.vite
+.svelte-kit
+.next
+.storybook
+.storybook-out
+
+# Coverage reports
+coverage
+
+# TypeScript
+*.tsbuildinfo
+
+# Miscellaneous
+*.log

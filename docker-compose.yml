@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:18.1-trixie
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DATABASE_USER}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+      POSTGRES_DB: postgres_db
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "${DATABASE_USER}", "-d", "postgres_db" ]
+      interval: 15s
+      timeout: 30s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: dockerfile.dev
+    container_name: master_backend_app
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgres://${DATABASE_USER}:${DATABASE_PASSWORD}@db:5432/postgres_db?schema=public
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+      - /app/node_modules

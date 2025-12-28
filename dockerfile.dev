@@ -1,0 +1,28 @@
+# Base image
+FROM node:24-trixie-slim
+
+
+# Install pnpm globally 
+RUN npm install -g pnpm
+
+# Create working directory
+WORKDIR /app
+
+# Copy package files and install dependencies
+COPY package.json pnpm-lock.yaml ./
+
+# Install dependencies
+RUN pnpm install
+
+# COPY the rest of the application code
+COPY . .
+
+
+# Generate the prisma client
+RUN pnpm exec prisma generate
+
+# Expose the application port
+EXPOSE 3000
+
+# Start the application in development mode with file watching
+CMD ["pnpm", "dev"]
